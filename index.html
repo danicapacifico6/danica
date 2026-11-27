@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Deployed Website</title>
+  <style>
+    :root { --bg:#f4f6fb; --card:#fff; --text:#1f2937; --accent:#4f46e5; }
+    body.dark { --bg:#111827; --card:#1f2937; --text:#f3f4f6; --accent:#818cf8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+           background:var(--bg); color:var(--text); transition: background .3s, color .3s; }
+    nav { display:flex; justify-content:center; gap:1.5rem; padding:1rem; background:var(--card);
+          box-shadow:0 2px 8px rgba(0,0,0,.08); position:sticky; top:0; }
+    nav a { color:var(--accent); text-decoration:none; font-weight:600; }
+    header { text-align:center; padding:3rem 1rem 1.5rem; }
+    header h1 { margin:0 0 .5rem; color:var(--accent); }
+    main { max-width:640px; margin:0 auto; padding:1rem; display:grid; gap:1rem; }
+    .card { background:var(--card); padding:1.25rem 1.5rem; border-radius:12px;
+            box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .card h2 { margin-top:0; }
+    button { background:var(--accent); color:#fff; border:none; padding:.6rem 1.1rem;
+             border-radius:8px; font-size:1rem; cursor:pointer; }
+    button:hover { opacity:.85; }
+    button.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+    input, textarea { width:100%; padding:.6rem; margin-bottom:.75rem; border-radius:8px;
+                      border:1px solid #9ca3af; font:inherit; background:var(--bg); color:var(--text); }
+    #formMsg { margin-top:.75rem; font-weight:600; color:var(--accent); }
+    footer { text-align:center; padding:2rem 1rem; opacity:.7; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#counter">Counter</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header id="home">
+    <h1>Hello, World!</h1>
+    <p>A simple website deployed to the web.</p>
+  </header>
+
+  <main>
+    <section class="card" id="counter">
+      <h2>Click Counter</h2>
+      <p>You have clicked <span id="count" aria-live="polite">0</span> times.</p>
+      <button id="clickBtn" type="button">Click me</button>
+      <button id="resetBtn" class="secondary" type="button">Reset</button>
+    </section>
+
+    <section class="card">
+      <h2>Theme</h2>
+      <button id="themeBtn" type="button">Toggle dark mode</button>
+    </section>
+
+    <section class="card">
+      <h2>Current Time</h2>
+      <p id="clock" aria-live="off"></p>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name" required>
+        <label for="message">Message</label>
+        <textarea id="message" rows="3" placeholder="Your message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <p id="formMsg" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <script>
+    let count = 0;
+    const countEl = document.getElementById("count");
+
+    document.getElementById("clickBtn").addEventListener("click", () => {
+      count++;
+      countEl.textContent = count;
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      count = 0;
+      countEl.textContent = count;
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    const clockEl = document.getElementById("clock");
+    function updateClock() {
+      clockEl.textContent = new Date().toLocaleTimeString();
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    document.getElementById("contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      document.getElementById("formMsg").textContent =
+        "Thanks, " + name + "! Your message was received.";
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
